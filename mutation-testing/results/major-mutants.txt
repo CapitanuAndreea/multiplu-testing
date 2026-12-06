@@ -1,0 +1,10 @@
+1:ROR:<(int,int):<=(int,int):org.example.Multiplu@multiplu(int[],int,int):8:158:i < n |==> i <= n
+2:AOR:%(int,int):*(int,int):org.example.Multiplu@multiplu(int[],int,int):9:189:a[i] % k |==> a[i] * k
+3:AOR:%(int,int):/(int,int):org.example.Multiplu@multiplu(int[],int,int):9:189:a[i] % k |==> a[i] / k
+4:ROR:==(int,int):!=(int,int):org.example.Multiplu@multiplu(int[],int,int):9:189:a[i] % k == 0 |==> a[i] % k != 0
+5:AOR:%(int,int):*(int,int):org.example.Multiplu@multiplu(int[],int,int):9:206:a[i] % 10 |==> a[i] * 10
+6:AOR:%(int,int):/(int,int):org.example.Multiplu@multiplu(int[],int,int):9:206:a[i] % 10 |==> a[i] / 10
+7:ROR:==(int,int):!=(int,int):org.example.Multiplu@multiplu(int[],int,int):9:206:a[i] % 10 == k |==> a[i] % 10 != k
+8:COR:&&(boolean,boolean):LHS(boolean,boolean):org.example.Multiplu@multiplu(int[],int,int):9:189:a[i] % k == 0 && a[i] % 10 == k |==> a[i] % k == 0
+9:COR:&&(boolean,boolean):RHS(boolean,boolean):org.example.Multiplu@multiplu(int[],int,int):9:206:a[i] % k == 0 && a[i] % 10 == k |==> a[i] % 10 == k
+10:COR:&&(boolean,boolean):||(boolean,boolean):org.example.Multiplu@multiplu(int[],int,int):9:189:a[i] % k == 0 && a[i] % 10 == k |==> a[i] % k == 0 || a[i] % 10 == k

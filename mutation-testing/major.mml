@@ -1,0 +1,9 @@
+// Scope the source-level operators to the method studied in the project.
+method = "org.example.Multiplu@multiplu";
+BIN(%)<method> -> {*,/};
+BIN(<)<method> -> {<=};
+BIN(==)<method> -> {!=};
+BIN(&&)<method> -> {||,LHS,RHS};
+AOR<method>;
+ROR<method>;
+COR<method>;

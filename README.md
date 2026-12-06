@@ -12,7 +12,7 @@ of a given number `k` and have their last digit equal
 to `k`.
 
 The project contains the implementation, unit tests,
-code coverage reports and the control flow graph.
+code coverage reports, the control flow graph and mutation testing experiments.
 
 ## 2. Technologies Used
 
@@ -23,6 +23,7 @@ code coverage reports and the control flow graph.
 | Maven | Build and dependency management |
 | JUnit 5 | Unit testing |
 | JaCoCo | Code coverage analysis |
+| PIT and Major | Mutation testing |
 | Draw.io | Control flow graph |
 | Git | Version control |
 | GitHub | Repository hosting and collaboration |
@@ -233,8 +234,7 @@ clean test
 This command removes previous build results,
 compiles the source code and executes all unit tests.
 
-Before the mutation testing implementation,
-the project contains 31 unit tests:
+The project contains 31 unit tests:
 
 | Test suite | Number of tests |
 |------------|-----------------|
@@ -320,6 +320,13 @@ multiplu-testing/
 |-- diagrams/
 |   |-- multiplu-cfg.drawio
 |   |-- multiplu-cfg.webp
+|
+|-- mutation-testing/
+|   |-- manual/
+|   |-- results/
+|   |-- major.mml
+|   |-- run-experiment.ps1
+|   |-- README.md
 |
 |-- src/
 |   |-- main/
@@ -407,8 +414,7 @@ including:
 - JaCoCo Maven Plugin;
 - Build configuration.
 
-Additional mutation testing plugins may be
-configured in this file later.
+The `pitest` profile configures the PIT Maven plugin and JUnit 5 support.
 
 ### coverage-reports/
 
@@ -613,40 +619,11 @@ contains automatically generated build files.
 
 Run `clean compile` or `clean test` to generate it.
 
-## 13. Continuing Development
+## 13. Mutation Testing (Requirements 5–7)
 
-The following requirements have already been
-implemented:
-
-- Requirement 1: Equivalence Partitioning,
-  Boundary Value Analysis and Cause-Effect Graphing.
-- Requirement 2: Code coverage analysis with JaCoCo.
-- Requirement 3: Control flow graph, cyclomatic
-  complexity and linearly independent circuits.
-- Requirement 4: Modified Condition/Decision
-  Coverage (MC/DC).
-
-The remaining requirements concern equivalent
-mutants, non-equivalent mutants and mutation testing.
-
-Before starting the remaining requirements:
-
-1. Clone the repository.
-2. Configure the JDK.
-3. Reload Maven.
-4. Run all 31 existing tests.
-5. Verify that all tests pass.
-6. Review the original implementation and
-   the four existing test suites.
-7. Review the project documentation.
-
-Preserve the original implementation and existing
-test suites so that mutation testing results can
-be compared against the same baseline.
-
-Manual mutants should be kept separate from the
-original implementation, or introduced temporarily
-and reverted after the experiment.
+The [mutation testing report](mutation-testing/README.md) contains the proof
+of equivalence, the JUnit comparison for the manual mutants, the PIT and
+Major scores for all four suites, and instructions to reproduce them.
 
 ## 14. Git Collaboration
 
